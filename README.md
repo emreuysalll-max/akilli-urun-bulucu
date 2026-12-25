@@ -1,17 +1,25 @@
-# Akıllı Ürün Bulucu
+# Akıllı Ürün Bulucu - güncelleme
 
-Türkçe, mobil uyumlu Streamlit prototipi.
+## Dosyalar
+- `app.py`: Güncellenmiş Streamlit uygulaması
+- `requirements.txt`: Python paketleri
+- `.streamlit/config.toml`: Yükleme sınırını 500 MB yapar
 
-## Çalıştırma
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
+## GitHub / Streamlit Cloud
+1. Depodaki eski `app.py` dosyasını bu paketteki `app.py` ile değiştirin.
+2. `requirements.txt` dosyasını depoya ekleyin veya güncelleyin.
+3. `.streamlit/config.toml` dosyasını aynı klasör yapısıyla ekleyin.
+4. Streamlit Cloud uygulamasını yeniden başlatın.
 
-## İlk sürüm
-- Birden fazla XLSX/XLSM dosyası yükleme
-- Excel sayfası seçme ve tabloyu görüntüleme
-- Barkod ve malzeme numarası sütunlarını seçme
-- Aranacak ürün fotoğrafını yükleme
+## Kullanım
+1. Uygulamayı açın.
+2. `All liste.xlsx` dosyasını yükleyin.
+3. `Kataloğu tara ve görselleri hazırla` düğmesine basın.
+4. Ürün fotoğrafını yükleyip `Benzer ürünleri bul` düğmesine basın.
 
-Not: Gömülü Excel görsellerinin barkod/malzeme satırlarıyla eşleştirilmesi ve görsel benzerlik araması sonraki geliştirme aşamasıdır.
+## Önemli teknik notlar
+- Kod, 2020-2022 sayfalarında C/G; 2023-2025 sayfalarında C/H görsel konumlarını dikkate alır.
+- 2023 sonrası sayfalarda barkod ve malzeme numarasının yeri değişebildiği için hücre değerlerinden otomatik seçim yapar.
+- Görsel arama ilk prototipte pHash benzeri DCT imzası ve renk histogramı kullanır. Yüzde, kesin yapay zekâ güven skoru değil, sıralama amaçlı benzerlik puanıdır.
+- Bazı WMF/EMF görselleri Excel kitaplığından çıkarılamayabilir. Özellikle 2025 Yaz sayfasındaki görsellerin çoğu bu nedenle eksik kalabilir.
+- 298 MB civarındaki katalog, Streamlit Cloud'un bellek sınırına takılabilir. Yükleme sınırı 500 MB olarak ayarlanmıştır; bu ayar sunucunun RAM kapasitesini artırmaz. İlk tam tarama için yeterli RAM'i olan yerel bilgisayar veya daha yüksek kaynaklı barındırma gerekebilir.
